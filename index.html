@@ -392,6 +392,7 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   .dgroup{gap:9px}
   .dgroup>.it{margin-bottom:0}
   .cg{grid-template-columns:minmax(0,1fr) 116px;column-gap:16px;row-gap:4px}
+  .cg .tg{min-width:52px}
   .tmeta{font-size:13px}
   .tplace{font-size:16.5px}
   .tbj b{font-size:18px}
@@ -404,9 +405,6 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   .dgroup>.it{margin-bottom:0;min-width:0}
   /* 只在 iPad 横屏区间让单场日期铺满整行；桌面保持严格两列 */
 
-}
-@media (min-width:1000px) and (max-width:1199px){
-  .dgroup>.it.solo{grid-column:1/-1}
 }
 @media (min-width:1200px){
   .w{max-width:1120px}
@@ -422,6 +420,7 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   .tbj small{font-size:11.5px}
   .tag{height:24px;min-width:56px;font-size:12.5px}
   .cg{grid-template-columns:minmax(0,1fr) 124px;column-gap:18px}
+  .cg .tg{min-width:56px}
 }
 
 /* ===== 深色模式：去掉所有“白色内描边/外发光”，卡片边缘不再泛白 ===== */
@@ -788,13 +787,6 @@ function ok(r){
     return (!fc.size||fc.has(r[2])) && projMatch && (!fg.size||fg.has(r[5])||r[5]=="FS") && hit(r);
 }
 function md(s){const d=new Date(s+"T00:00:00");return(d.getMonth()+1)+"/"+d.getDate()}
-/* 某天只有一场时，让这张卡在双列布局里横跨整行 */
-function markSolo(root){
-    root.querySelectorAll(".dgroup").forEach(function(g){
-        const its=g.querySelectorAll(".it");
-        if(its.length===1) its[0].classList.add("solo");
-    });
-}
 
 function cardHtml(r,now){
         const c=[CAT[r[2]][0],catColor(r[2])],stt=stat(r,now),past=stt===2;
@@ -932,8 +924,7 @@ function draw(){
         h+=cardHtml(r,now);
     });
     if(open) h+='</section>';
-    L.innerHTML=h;
-    markSolo(L);
+    L.innerHTML=h
 }
 
 /* 点选日期后，若下方列表在屏幕外，轻轻往下带一下 */
