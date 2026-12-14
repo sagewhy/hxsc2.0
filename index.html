@@ -117,7 +117,7 @@ mark{background:rgba(255,206,0,.55);color:inherit;border-radius:3px;padding:0 1p
     box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     -webkit-backdrop-filter: none; backdrop-filter: none;
     padding: 6px 0;
-    min-height: 34px;
+    min-height: 36px;      /* 与筛选面板里的按钮同高 */
     min-width: 54px;
     text-align: center;
     justify-content: center;
@@ -248,7 +248,7 @@ mark{background:rgba(255,206,0,.55);color:inherit;border-radius:3px;padding:0 1p
   .w{max-width:760px;padding:16px}
   h1{font-size:20px;line-height:1.3}
   .c{padding:16px 18px;border-radius:20px}
-  .ch{font-size:13.5px}
+  .ch{font-size:13px}
   .sbar input{font-size:16px}
   .day{margin:16px 2px 8px;font-size:15px}
   .dgroup{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-items:start}
@@ -357,7 +357,7 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   h1 .h1b{display:inline}        /* 桌面：一行 */
   .lead{font-size:13px;margin-top:7px}
   .tabs{padding:0;border-radius:0;margin-bottom:12px}   /* 去掉月份条的容器，只留按钮 */
-  .tabs .ch{min-height:38px;border-radius:13px;font-size:13.5px}
+  .tabs .ch{min-height:36px;border-radius:13px;font-size:13px}
   .dgroup{gap:10px}
   .it{padding:14px 16px;border-radius:17px}
   .cg{grid-template-columns:minmax(0,1fr) 112px;column-gap:14px;row-gap:4px}
@@ -414,6 +414,28 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   .tag{height:24px;min-width:56px;font-size:12.5px}
   .cg{grid-template-columns:minmax(0,1fr) 124px;column-gap:18px}
 }
+
+/* ===== 深色模式：去掉所有“白色内描边/外发光”，卡片边缘不再泛白 ===== */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .it{border-color:transparent;
+    box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045)}
+  :root:not([data-theme="light"]) .c,
+  :root:not([data-theme="light"]) .calw{border-color:rgba(255,255,255,.07);
+    box-shadow:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.04)}
+  :root:not([data-theme="light"]) .sbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 4px 12px rgba(0,0,0,.18)}
+  :root:not([data-theme="light"]) .vt,
+  :root:not([data-theme="light"]) .ftog{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.20)}
+  :root:not([data-theme="light"]) .ch{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.20)}
+}
+:root[data-theme="dark"] .it{border-color:transparent;
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045)}
+:root[data-theme="dark"] .c,
+:root[data-theme="dark"] .calw{border-color:rgba(255,255,255,.07);
+  box-shadow:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.04)}
+:root[data-theme="dark"] .sbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 4px 12px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .vt,
+:root[data-theme="dark"] .ftog{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.20)}
+:root[data-theme="dark"] .ch{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.20)}
 </style></head><body><div class="w">
 
 <div class="c">
@@ -695,7 +717,7 @@ function chips(id,items,set,isLevel=false){
             b.style.setProperty('--bg-light', baseColor + '1a');
             b.style.setProperty('--text-on-color', '#fff');
             /* 雪盟是近黑色，淡底看上去像“空白灰块”，补一圈品牌色描边 */
-            if(k==='SL') b.style.borderColor = isDark() ? 'rgba(255,255,255,.34)' : 'rgba(38,38,38,.34)';
+            if(k==='SL' && isDark()) b.style.borderColor = 'rgba(255,255,255,.30)';
         }
         if(en){
             b.innerHTML = l + '<span class="ch-en">' + en + '</span>';
