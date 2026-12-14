@@ -397,11 +397,20 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   .tbj b{font-size:18px}
   .tag{height:23px;min-width:52px}
 }
-@media (min-width:1200px){
-  .w{max-width:1120px}
-  .dgroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:10px;align-items:start}
+/* iPad 横屏起（≥1000）就并排两列；桌面再放宽容器 */
+@media (min-width:1000px){
+  .dgroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:10px;align-items:start}
   .dgroup>.day{grid-column:1/-1}
   .dgroup>.it{margin-bottom:0;min-width:0}
+  /* 只在 iPad 横屏区间让单场日期铺满整行；桌面保持严格两列 */
+
+}
+@media (min-width:1000px) and (max-width:1199px){
+  .dgroup>.it.solo{grid-column:1/-1}
+}
+@media (min-width:1200px){
+  .w{max-width:1120px}
+  .dgroup{column-gap:16px}
 }
 @media (min-width:1000px){
   .it{padding:16px 20px;border-radius:17px}
@@ -779,6 +788,13 @@ function ok(r){
     return (!fc.size||fc.has(r[2])) && projMatch && (!fg.size||fg.has(r[5])||r[5]=="FS") && hit(r);
 }
 function md(s){const d=new Date(s+"T00:00:00");return(d.getMonth()+1)+"/"+d.getDate()}
+/* 某天只有一场时，让这张卡在双列布局里横跨整行 */
+function markSolo(root){
+    root.querySelectorAll(".dgroup").forEach(function(g){
+        const its=g.querySelectorAll(".it");
+        if(its.length===1) its[0].classList.add("solo");
+    });
+}
 
 function cardHtml(r,now){
         const c=[CAT[r[2]][0],catColor(r[2])],stt=stat(r,now),past=stt===2;
@@ -916,7 +932,8 @@ function draw(){
         h+=cardHtml(r,now);
     });
     if(open) h+='</section>';
-    L.innerHTML=h
+    L.innerHTML=h;
+    markSolo(L);
 }
 
 /* 点选日期后，若下方列表在屏幕外，轻轻往下带一下 */
