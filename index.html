@@ -3,18 +3,17 @@
 <title>26/27赛季 Park and Pipe 滑雪赛历</title>
 <style>
 :root{--bg:#dde8f0;--card:rgba(255,255,255,.75);--tx:#1b2328;--mut:#5d6b75;--bd:rgba(0,0,0,.1);
---gs:rgba(255,255,255,.42);--gsbd:rgba(255,255,255,.72);--gshi:rgba(255,255,255,.9);--gsh:rgba(255,255,255,.42);--bgtop:#8fb0c8;--hl:rgba(255,255,255,.4);--bgbar:rgba(221,232,240,.78);
+--gs:rgba(255,255,255,.42);--gsbd:rgba(255,255,255,.72);--gshi:rgba(255,255,255,.9);--gsh:rgba(255,255,255,.42);--bgtop:#8fb0c8;--hl:rgba(255,255,255,.4);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f2c33;--card:rgba(255,255,255,.1);--tx:#f2f5f7;--mut:#a9b6be;--bd:rgba(255,255,255,.18);--gs:rgba(255,255,255,.10);--gsbd:rgba(255,255,255,.22);--gshi:rgba(255,255,255,.14);--gsh:rgba(255,255,255,.07);--bgtop:#2b4658;--hl:rgba(255,255,255,.06);--bgbar:rgba(31,44,51,.78)}}
-:root[data-theme="dark"]{--bg:#1f2c33;--card:rgba(255,255,255,.1);--tx:#f2f5f7;--mut:#a9b6be;--bd:rgba(255,255,255,.18);--gs:rgba(255,255,255,.10);--gsbd:rgba(255,255,255,.22);--gshi:rgba(255,255,255,.14);--gsh:rgba(255,255,255,.07);--bgtop:#2b4658;--hl:rgba(255,255,255,.06);--bgbar:rgba(31,44,51,.78)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f2c33;--card:rgba(255,255,255,.1);--tx:#f2f5f7;--mut:#a9b6be;--bd:rgba(255,255,255,.18);--gs:rgba(255,255,255,.10);--gsbd:rgba(255,255,255,.22);--gshi:rgba(255,255,255,.14);--gsh:rgba(255,255,255,.07);--bgtop:#2b4658;--hl:rgba(255,255,255,.06)}}
+:root[data-theme="dark"]{--bg:#1f2c33;--card:rgba(255,255,255,.1);--tx:#f2f5f7;--mut:#a9b6be;--bd:rgba(255,255,255,.18);--gs:rgba(255,255,255,.10);--gsbd:rgba(255,255,255,.22);--gshi:rgba(255,255,255,.14);--gsh:rgba(255,255,255,.07);--bgtop:#2b4658;--hl:rgba(255,255,255,.06)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-/* 移动端点击/长按不再出现系统蓝（灰）色高亮 */
+
 html,body,button,input,a,*{-webkit-tap-highlight-color:transparent}
 button,.ftog,.ch,.sbtn,.ach,.cd{-webkit-touch-callout:none}   /* 按钮长按不弹系统菜单；正文仍可长按复制 */
 /* 键盘访问仍保留可见焦点环，触屏点击不显示 */
 button:focus:not(:focus-visible),input:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.ftog:focus{outline:none}
 body{margin:0;background:radial-gradient(120% 55% at 85% 0%,var(--hl),transparent 60%),linear-gradient(160deg,var(--bgtop),var(--bg) 45%);background-color:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;min-height:100vh}
 .w{max-width:480px;margin:0 auto;padding:12px}
 .c{background:var(--card);border:1px solid var(--bd);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px;margin-bottom:12px}
@@ -67,7 +66,6 @@ h1 .h1b{display:block}          /* 手机/iPad：两行 */
 .hint{font-size:12.5px;color:var(--mut);margin:6px 4px 2px;text-align:right}
 .hint:empty{display:none}
 .hint b{color:var(--tx)}
-mark{background:rgba(255,206,0,.55);color:inherit;border-radius:3px;padding:0 1px}
 .en{font-size:12px;font-weight:500;color:var(--mut);word-break:keep-all}
 .pn{white-space:nowrap}
 .pen{white-space:nowrap;display:inline-block;max-width:100%}
@@ -104,7 +102,6 @@ mark{background:rgba(255,206,0,.55);color:inherit;border-radius:3px;padding:0 1p
     text-shadow: 0 1px 1px rgba(0,0,0,.16);
 }
 
-/* 时间筛选选项卡：底色为白色 */
 .tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);padding:4px 0 8px;z-index:5;-webkit-overflow-scrolling:touch;
 -ms-overflow-style: none; scrollbar-width: none;}
 .tabs.fadeL{-webkit-mask-image:linear-gradient(to right,transparent,#000 20px);mask-image:linear-gradient(to right,transparent,#000 20px)}
@@ -153,7 +150,6 @@ mark{background:rgba(255,206,0,.55);color:inherit;border-radius:3px;padding:0 1p
 .t2{color:var(--mut);font-size:12.5px;margin-top:4px;line-height:1.3}
 
 /* 标题布局 */
-.t1-title { flex: 1; min-width: 0; word-break: break-word; }
 .tmeta{font-size:13px;line-height:1.3;color:var(--tx);font-weight:500;margin-bottom:2px}
 .tplace{font-size:14.5px;font-weight:600;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 
@@ -379,12 +375,6 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
 :root[data-theme="dark"] .it{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.07));border-color:rgba(255,255,255,.16)}
 :root[data-theme="dark"] .day .dw{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30);color:var(--tx)}
 :root[data-theme="dark"] .day .dn{color:var(--tx)}
-:root[data-theme="dark"] .it.p .day .dw{color:var(--tx)}
-
-
-
-
-
 
 /* iPad / 桌面：单列宽行进阶版——卡片铺满内容宽度，日期分组保持紧凑
    （曾经试过同一天并排两张，但多数日期只有 1 场，右侧会空一大块） */
@@ -403,8 +393,6 @@ h1{letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.24)}
   .dgroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:10px;align-items:start}
   .dgroup>.day{grid-column:1/-1}
   .dgroup>.it{margin-bottom:0;min-width:0}
-  /* 只在 iPad 横屏区间让单场日期铺满整行；桌面保持严格两列 */
-
 }
 @media (min-width:1200px){
   .w{max-width:1120px}
@@ -615,9 +603,9 @@ const CC={"卡德罗纳":"NZL","因斯布鲁克":"AUT","北京":"CHN","云顶":"
 "铜山":"USA","克赖施贝格":"AUT","阿斯彭":"USA","莱克斯":"SUI","蒂涅":"FRA","帕克城":"USA",
 "卡尔加里":"CAN","蒙塔丰":"AUT","锡尔瓦普拉纳":"SUI","卢卡":"FIN"};
 const WD="日一二三四五六";let fc=new Set(),fd=new Set(),fg=new Set(),mon=null;
-let kw="";
+let kw="";                      // 搜索关键词（小写）
 let monSaved,searching=false,sig="";
-let view="list",selDay=null;   // view: list 列表 / cal 月历                       // 搜索关键词（小写）
+let view="list",selDay=null;    // view: list 列表 / cal 月历
 /* 当天日期：固定按北京时间（UTC+8）计算，与设备所在时区无关 */
 function todayStr(){return new Date(Date.now()+8*3600*1000).toISOString().slice(0,10);}
 let today=todayStr();
@@ -674,18 +662,8 @@ function hit(r){
         return h.indexOf(t)>-1;
     });
 }
-/* 关键词高亮 */
-function hl(s){
-    return s;                       // 命中词不做高亮标识
-    if(!kw||!s) return s;
-    let out=s;
-    kw.split(/\s+/).filter(Boolean).forEach(t=>{
-        if(t.length<1) return;
-        const re=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
-        out=out.replace(re,"<mark>$1</mark>");
-    });
-    return out;
-}
+/* 高亮已关闭，保留空实现避免改动调用点 */
+function hl(s){ return s; }
 
 /* 把品牌色往白色方向调亮，供深色模式使用 */
 function lighten(hex, base){
@@ -702,20 +680,8 @@ function chips(id,items,set,isLevel=false){
     el.innerHTML="";
     items.forEach(([k,l,c,en])=>{
         const b=document.createElement("button");
-        
-        let isOn = false;
-        if (k === "ALL") {
-            isOn = (fc.size === 0 && fd.size === 0 && fg.size === 0);
-        } else {
-            isOn = set.has(k);
-        }
-        
+        const isOn=set.has(k);
         b.className="ch"+(isOn?" on":"")+(isLevel?" lv":"");
-        
-        if (k === "ALL") {
-            b.style.marginLeft = "auto";
-        }
-
         if(isLevel && c){
             /* 深色模式下雪盟的黑色会被提亮成浅灰，选中态会变成“白片”；这里单独用深板岩 */
             const slDark = (k==='SL' && isDark());
@@ -733,15 +699,11 @@ function chips(id,items,set,isLevel=false){
             b.textContent = l;
         }
         b.onclick=()=>{
-            if (k === "ALL") {
-                fc.clear(); fd.clear(); fg.clear();
-            } else {
-                set.has(k)?set.delete(k):set.add(k);
-            }
-            draw()
+            set.has(k)?set.delete(k):set.add(k);
+            draw();
         };
-        el.appendChild(b)
-    })
+        el.appendChild(b);
+    });
 }
 
 /* 已选条件：逐个可移除 + 一键重置 */
@@ -796,7 +758,7 @@ function cardHtml(r,now){
         const isLive=stt===1;
         const g=r[5]=="FS"?"":GN[r[5]];
         const gd=(r[5]!="FS" && r[6]!="男女")?r[6]:"";
-        
+
         /* 阶段标签分三级：1 预赛/资格赛（描边）  2 八强/半决赛（淡色底+描边）  3 决赛等（实心） */
         const tagLv = (r[7] === '预赛' || r[7] === '资格赛') ? 1
                     : (r[7] === '八强' || r[7] === '半决赛') ? 2 : 3;
@@ -809,19 +771,16 @@ function cardHtml(r,now){
 
         let t2_parts = [];
         let bjHtml = "";
-        let isWCQual = (r[2] === 'WC' && r[7] === '预赛');
-        /* 雪盟 / XGL 未公布具体开赛时刻，不显示时间 */
-        let noTime = false;
-        
-        if (r[8] && !isWCQual && !noTime) {
+        const isWCQual = (r[2] === 'WC' && r[7] === '预赛');
+
+        if (r[8] && r[9] && !isWCQual) {
             /* 同一行：当地时间靠左（小灰字），北京时间靠右（粗体） */
             bjHtml = '<div class="tbj"><span><small>UTC+8</small> <b>' + r[9] + '</b></span></div>';
-            t2_parts.push("当地时间 " + (r[10] === 1 ? md(prevDay(r[0])) + " " : "") + r[8] + (r[13] ? " · " + r[13] : ""));
+            t2_parts.push("当地时间 " + (r[10] === 1 ? md(prevDay(r[0])) + " " : "") + r[8]);
         }
 
-        let realStart = r[12] || r[0];
-        let realEnd = r[1];
-        if (realStart != realEnd) {
+        const realStart = r[0], realEnd = r[1];
+        if (realStart !== realEnd) {
             t2_parts.push(md(realStart)+"–"+md(realEnd));
         }
 
@@ -831,7 +790,6 @@ function cardHtml(r,now){
         let t2_html = t2_parts.join(" · ");
         let t2_div = t2_html ? `<div class="t2${bjHtml ? '' : ' wide'}">${t2_html}</div>` : "";
 
-        /* 第一行小字：级别（带色点）· 性别 · 项目 · 组别 */
         let gHtml = "";
         let metaParts = [];
         {
@@ -870,15 +828,23 @@ function draw(){
     if(lead) lead.textContent = "共 " + rs.length + " 场次 · FIS世界杯 / 世锦赛 / 雪盟 / XGL";
 
     const ms=[...new Set(rs.map(r=>r[0].slice(0,7)))].sort();
-    
-    /* 搜索时跨月份展示全部命中；清空搜索后还原到搜索前所在的月份 */
-    if(view==="cal"){ if(mon==="all") mon=null; }   // 月历始终只显示单个月份
-    else if(kw){ if(!searching){ monSaved=mon; searching=true; } mon="all"; }
-    else if(searching){ searching=false; if(monSaved!==undefined){ mon=monSaved; monSaved=undefined; } }
-    if(mon !== "all" && !ms.includes(mon)) mon = ms.find(m=>m>=today.slice(0,7)) || ms[ms.length-1];   // 赛季结束后停在最后一个月，而不是回到开头
+
+    /* 搜索时默认展示全部命中，可再点月份收窄；清空搜索后恢复搜索前月份。月历始终只显示单个月份。 */
+    if(view==="cal"){
+        if(mon==="all") mon=null;
+        searching=false;
+    } else if(kw){
+        if(!searching){ monSaved=mon; searching=true; mon="all"; }
+    } else if(searching){
+        searching=false;
+        if(monSaved!==undefined){ mon=monSaved; monSaved=undefined; }
+    }
+    if(mon !== "all" && !ms.includes(mon)){
+        mon = ms.find(m=>m>=today.slice(0,7)) || ms[ms.length-1] || (view==="cal" ? null : "all");
+    }
 
     const t=document.getElementById("tabs");t.innerHTML="";
-    
+
     const bAll = document.createElement("button");
     bAll.className = "ch" + (mon === "all" ? " on" : "");
     bAll.innerHTML = "全部";
@@ -908,9 +874,9 @@ function draw(){
 
     const L=document.getElementById("list");
     if(view==="cal"){ renderCal(rs,now,L); return; }
-    
+
     const cur = mon === "all" ? rs : rs.filter(r=>r[0].startsWith(mon));
-    
+
     if(!cur.length){L.innerHTML='<div class="empty">没有符合筛选的赛程</div>';return}
 
     let h="",last="",open=false;
@@ -983,7 +949,7 @@ function renderCal(rs,now,L){
 /* 月份条：两端按滚动位置做模糊提示 */
 function tabsFade(){
     const t=document.getElementById("tabs");
-    /* 桌面端月份为多行网格，不需要左右渐隐提示 */
+    /* 桌面端月份条为单行横排，不需要左右渐隐提示 */
     if(window.matchMedia && window.matchMedia("(min-width:1000px)").matches){
         t.classList.remove("fadeL","fadeR");
         return;
