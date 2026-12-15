@@ -74,8 +74,7 @@ h1 .h1b{display:block}          /* 手机/iPad：两行 */
 /* 赛事级别专属排版 */
 #fg { display: flex; gap: 6px; margin-top: 7px; }
 #fg .ch { flex: 1 1 0; justify-content: center; }
-#fd .ch { flex: 1 1 0; padding: 6px 2px; min-height: 36px; font-size: 13px; white-space: nowrap; }
-@media (max-width:430px){ #fd .ch{font-size:12px} }
+#fd .ch { flex: 1 1 0; padding: 6px 2px; min-height: 36px; font-size: 13px; }
 #fc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 #fc .ch { flex: 1 1 0; padding: 6px 2px; min-height: 36px; font-size: 13px; }
 #fc .ch.lv { 
@@ -592,7 +591,7 @@ const R=[
 ["2027-04-09","2027-04-11","XGL","卢卡","KN","FS","男女","总决赛","","",0,0]
 ];
 const CAT={WC:["FIS世界杯","#EBAA00"],WCH:["FIS世锦赛","#2F6BE0"],XGL:["XGL","#2DA44E"],SL:["雪盟","#262626"]};
-const DN={BA:"大跳台",SS:"坡障",HP:"U型场地",KN:"Knuckle Huck",TBD:"项目待公布","":"项目待公布"},GN={F:"自由式",S:"单板",FS:"自由式+单板"};
+const DN={BA:"大跳台",SS:"坡障",HP:"U型场地",KN:"KH",TBD:"项目待公布","":"项目待公布"},GN={F:"自由式",S:"单板",FS:"自由式+单板"};
 /* 地点英文名 */
 const EN={"卡德罗纳":"Cardrona","因斯布鲁克":"Innsbruck","北京":"Beijing","云顶":"Secret Garden",
 "布雷肯里奇":"Breckenridge","铜山":"Copper Mountain","克赖施贝格":"Kreischberg","阿斯彭":"Aspen",
@@ -812,7 +811,7 @@ function cardHtml(r,now){
 function draw(){
     document.querySelectorAll("#vt button").forEach(b=>{const on=b.dataset.v===view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
     chips("fg",[["F","自由式",null,"Freestyle"],["S","单板",null,"Snowboard"]],fg);
-    chips("fd",[["HP","U型场地"],["BA","大跳台"],["SS","坡障"],["KN","Knuckle Huck"]],fd);
+    chips("fd",[["HP","U型场地"],["BA","大跳台"],["SS","坡障"],["KN","KH"]],fd);
     chips("fc", Object.entries(CAT).map(([k,v])=>[k,v[0],catColor(k)]), fc, true);
     renderAct();
 
